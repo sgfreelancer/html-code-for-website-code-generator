@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Website Code Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f5;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e7e34;
+        }
+
+        textarea.output {
+            height: 200px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Website Code Generator</h2>
+
+    <label>Website Title</label>
+    <input type="text" id="title">
+
+    <label>Main Heading</label>
+    <input type="text" id="heading">
+
+    <label>Paragraph Text</label>
+    <textarea id="paragraph"></textarea>
+
+    <label>Button Text</label>
+    <input type="text" id="btnText">
+
+    <label>Button Link</label>
+    <input type="text" id="btnLink" placeholder="https://example.com">
+
+    <button onclick="generateCode()">Generate HTML Code</button>
+
+    <label>Generated HTML Code</label>
+    <textarea class="output" id="output" readonly></textarea>
+</div>
+
+<script>
+function generateCode() {
+    const title = document.getElementById("title").value || "My Website";
+    const heading = document.getElementById("heading").value || "Welcome";
+    const paragraph = document.getElementById("paragraph").value || "This is my website.";
+    const btnText = document.getElementById("btnText").value || "Learn More";
+    const btnLink = document.getElementById("btnLink").value || "#";
+
+    const code = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>${title}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            text-align: center;
+            padding: 40px;
+        }
+        a.button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #007bff;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>${heading}</h1>
+    <p>${paragraph}</p>
+    <a href="${btnLink}" class="button">${btnText}</a>
+
+</body>
+</html>
+`;
+
+    document.getElementById("output").value = code.trim();
+}
+</script>
+
+</body>
+</html>
